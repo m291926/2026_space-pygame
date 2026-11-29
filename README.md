@@ -5,7 +5,7 @@ Space Shooter pygame for final project first semester
 ![Space Game Screenshot](screenshot.png)
 ### Description
 ##### Deep in outer space, alien space ships attempt to kill you as you navigate through meteor fields. 
-#####               How far can you make it before they get you...?
+##### How far can you make it before they get you...?
 ---
 
 ### How to Play:
@@ -19,5 +19,4 @@ Space Shooter pygame for final project first semester
 4. Be careful, though... It gets harder!
 
 ### Features:
-
 ---
