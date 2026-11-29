@@ -4,4 +4,4 @@ Space Shooter pygame for final project first semester
 ### Description
 
 
-![alt text](r"Screenshot 2026-11-29 121255.jpg")
+![Screenshot of the game](r"Screenshot 2026-11-29 121255.jpg")
