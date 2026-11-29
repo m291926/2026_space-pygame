@@ -2,7 +2,7 @@
 Space Shooter pygame for final project first semester
 ---
 
-![Space Game Screenshot](Screenshot 2026-11-29 121255.png)
+![Space Game Screenshot](screenshot.png)
 ### Description
 ---
 
