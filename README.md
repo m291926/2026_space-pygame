@@ -11,7 +11,7 @@ Space Shooter pygame for final project first semester
 ### How to Play:
 1. Clone this repository
 2. install `pygame-ce` with `pip install pygame-ce`
-3. run `game.py python3 game.py`
+3. run game.py `python3 game.py`
 ---
 1. Move your player to avoid the meteors and enemy missiles
 2. Shoot the enemy ships to increase your score
