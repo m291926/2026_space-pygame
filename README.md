@@ -18,6 +18,7 @@ Space Shooter pygame for final project first semester
 3. Advance up levels to earn power ups and extra lives
 4. Be careful, though... It gets harder!
 
+---
 ### Features:
 ---
 ##### Keyboard King: Incorporate key press events in the game play (2)
