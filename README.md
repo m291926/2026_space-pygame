@@ -20,17 +20,17 @@ Space Shooter pygame for final project first semester
 
 ### Features:
 ---
-Keyboard King: Incorporate key press events in the game play (2)
-Sound Blaster: Use sound effects based on game events (2)
-Level Up: Multiple game levels or increasing difficulty (4)
-Healthy Eater: Collectible powerups provide health or other advantages (4)
-Looking Weak: Indicate player status by changing graphics to show damage or other effects (4)
-Points-R-Us: Track player score (2)
-Over Achiever: Track high score between game plays (4)
-Shooter: Use projectiles in the game play (2)
-Shifting Screens: Multiple screens (game play instructions, game over, etc) (2)
-Fancy Fonts: Use a font you found online for your game (1)
-Muzak: Play continuous background music during the game (2)
-Great Graphics: Change sprite images based on game dynamics (movement, health, etc) (3)
+##### Keyboard King: Incorporate key press events in the game play (2)
+##### Sound Blaster: Use sound effects based on game events (2)
+##### Level Up: Multiple game levels or increasing difficulty (4)
+##### Healthy Eater: Collectible powerups provide health or other advantages (4)
+##### Looking Weak: Indicate player status by changing graphics to show damage or other effects (4)
+##### Points-R-Us: Track player score (2)
+##### Over Achiever: Track high score between game plays (4)
+##### Shooter: Use projectiles in the game play (2)
+##### Shifting Screens: Multiple screens (game play instructions, game over, etc) (2)
+##### Fancy Fonts: Use a font you found online for your game (1)
+##### Muzak: Play continuous background music during the game (2)
+##### Great Graphics: Change sprite images based on game dynamics (movement, health, etc) (3)
 ---
 Total: 32
