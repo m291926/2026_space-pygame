@@ -13,7 +13,7 @@ Space Shooter pygame for final project first semester
 2. install `pygame-ce` with `pip install pygame-ce`
 3. run game.py `python3 game.py`
 ---
-1. Use the WASD and ARROW keys so your player can avoid the meteors and enemy missiles
+1. Use the WASD and ARROW keys to move your player
 2. Press the space bar and shoot the enemy ships to increase your score
 4. Advance up levels to earn power ups to increase your health
 5. Be careful, though... It gets harder!
