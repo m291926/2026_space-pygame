@@ -200,7 +200,7 @@ while running:
                 powerups.remove(p)
                 enemy_ships.remove(enemy)
                 break
-        if p.rect.colliderect(player):
+        if p.rect.colliderect(player.rect):
             box_width = 150
             player = Player(player.x, player.y)
             powerups.remove(p)
@@ -208,7 +208,7 @@ while running:
     #do the same for the enemy missiles and meteors
     for missile in enemy_missiles[:]:
         #if an enemy missile hits the player, make the health bar diminish
-        if missile.rect.colliderect(player):
+        if missile.rect.colliderect(player.rect):
             enemy_missiles.remove(missile)
             box_width -= 10
             if box_width < 75:
@@ -216,7 +216,7 @@ while running:
 
     for m in meteors[:]:
         #if a meteor hits the player, end the loop
-        if m.rect.colliderect(player):
+        if m.rect.colliderect(player.rect):
             running = 0
             die.play()
             
@@ -238,6 +238,8 @@ while running:
         enemy_missiles.clear()
         meteors.clear()
         missiles.clear()
+        powerups.clear()
+        powerups_in_round = 0
         meteors_in_round = 0
         enemy_ships_in_round =0
         #create the screen again to draw over the previous game screen
