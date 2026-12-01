@@ -158,7 +158,8 @@ while running:
     #call the events
     for e in events:
         if e.type == pygame.QUIT:
-            running = 0
+            pygame.quit()
+            sys.exit()
         if e.type == pygame.KEYDOWN:
             #if you press space, the player shoots
             if e.key == pygame.K_SPACE:
