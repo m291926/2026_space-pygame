@@ -39,7 +39,7 @@ scoreboard = Scoreboard("SCORE: 0", 13*TS, 20)
 
 #create levels with different limits for meteors and enemy ships
 levels = [
-    Level("LEVEL 1", 5, 20, 5, 20, 1, 0, 0, 200),
+    Level("LEVEL 1", 5, 20, 5, 20, 1, 10, 1, 200),
     Level("LEVEL 2", 6, 24, 5, 20, 1, 0, 0, 440),
     Level("LEVEL 3", 7, 28, 5, 20, 2, 0, 0, 720),
     Level("LEVEL 4", 8, 32, 5, 20, 2, 2, 1, 1040),
@@ -210,11 +210,6 @@ while running:
                 break
     #do the same for powerups
     for p in powerups[:]:
-        for enemy in enemy_ships[:]:
-            if p.rect.colliderect(enemy.rect):
-                powerups.remove(p)
-                enemy_ships.remove(enemy)
-                break
         if p.rect.colliderect(player.rect):
             box_width = 150
             player = Player(player.x, player.y)

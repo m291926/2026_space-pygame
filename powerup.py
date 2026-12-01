@@ -8,8 +8,11 @@ class Powerup:
         self.spritesheet = pygame.image.load(r'kenney_space-shooter-remastered\Spritesheet\sheet.png')
         self.image.blit(self.spritesheet, (0,0), self.area)
         
-        self.x = x in range(34, 716, 34)
-        self.y = 0
+        self.x = x
+        self.y = y
+        
+        #get the center
+        self.rect = self.image.get_rect(center = (self.x, self.y))
         
     def update(self,speed):
         #make the powerups travel at a constant speed downwards
@@ -17,6 +20,4 @@ class Powerup:
         self.y += self.speed
         
     def draw(self, screen):
-        #get the center
-        self.rect = self.image.get_rect(center = (self.x, self.y))
         screen.blit(self.image, self.rect)
