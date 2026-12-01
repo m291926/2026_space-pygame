@@ -51,12 +51,22 @@ levels = [
     Level("LEVEL 10", 10, 90, 10, 90, 5, 8, 1, 4900),
     ]
 
+
+
 #create the initial level and the way to call it
 level = 0
 new_level = levels[level]
 
 #make the titles for each screen
-introtitle = Title("Press space to begin", 375, 6*TS, font_size=50)
+introtitle = Title("Press space to begin", 375, 11*TS, font_size=40)
+
+instruction1 = Title("Press space to shoot at the enemies!",375, 3*TS, font_fn=(r"Space_Grotesk\SpaceGrotesk-VariableFont_wght.ttf"), font_size=40)
+instruction2 = Title("Dodge the missiles and meteors",375, 5*TS, font_fn=(r"Space_Grotesk\SpaceGrotesk-VariableFont_wght.ttf"), font_size=40)
+instruction3 = Title("by using WASD and ARROW keys", 375, 6*TS, font_fn=(r"Space_Grotesk\SpaceGrotesk-VariableFont_wght.ttf"), font_size=40)
+instruction4 = Title("Be careful!",375, 8*TS, font_fn=(r"Space_Grotesk\SpaceGrotesk-VariableFont_wght.ttf"), font_size=40)
+instruction5 = Title("Once your health bar reaches zero",375,9*TS, font_fn=(r"Space_Grotesk\SpaceGrotesk-VariableFont_wght.ttf"), font_size=40)
+instruction6 = Title("you'll die...",375,10*TS, font_fn=(r"Space_Grotesk\SpaceGrotesk-VariableFont_wght.ttf"), font_size=40)
+
 title = Title("NEW LEVEL", 375, 6*TS)
 endtitle = Title("You died. . . \nEnter your name below to save your score:", 375, TS, font_size=25)
 health_title = Title("Health:", 48,20,font_size=20)
@@ -88,14 +98,19 @@ background_music.play(-1)
 
 #create the health bar
 box_width = 150
-
-#make the intro loop
+            
+#instruction loop
 running = 1
 while running:
     #create the background
     for x in range(0,15*TS,TS):
         for y in range(0,14*TS,TS):
             screen.blit(bg,(x,y))
+    instruction1.draw(screen)
+    instruction2.draw(screen)
+    instruction3.draw(screen)
+    instruction4.draw(screen)
+    instruction5.draw(screen)
     introtitle.draw(screen)
     #flip the display
     pygame.display.flip()
@@ -109,7 +124,6 @@ while running:
             pygame.quit()
             sys.exit()
 
-
 #make the main game loop
 running = 1
 while running:
@@ -117,6 +131,7 @@ while running:
     for x in range(0,15*TS,TS):
         for y in range(0,14*TS,TS):
             screen.blit(bg,(x,y))
+    
     #draw the health bar
     health_title.draw(screen)
     health_bar = pygame.Rect(100,10,box_width,25)
@@ -292,11 +307,14 @@ while running:
     endtitle.draw(screen)
     
     #read the scores file and print out the saved scores on the screen
-    with open('scores.txt') as file_object:
-        contents = file_object.read().splitlines()
-        for i, content in enumerate(contents):
+    with open("scores.txt", "r") as file_object:
+        lines = file_object.read().splitlines()
+        # Sort from least to greatest by the number after ": "
+        lines.sort(key=lambda line: int(line.split(": ")[1]), reverse=True)
+        for i, content in enumerate(lines):
             score_surface = font.render(content, True, (255, 255, 255))
             screen.blit(score_surface, (300, 300 + i * 30))
+            
     
     #complete the text rendering
     txt_surface = font.render(user_text, True, (255,255,255))
