@@ -29,6 +29,7 @@ Space Shooter pygame for final project first semester
 ##### Points-R-Us: Track player score (2)
 ##### Over Achiever: Track high score between game plays (4)
 ##### Shooter: Use projectiles in the game play (2)
+##### Textual: Use dynamically generated text (not a static graphic) (2)
 ##### Shifting Screens: Multiple screens (game play instructions, game over, etc) (2)
 ##### Fancy Fonts: Use a font you found online for your game (1)
 ##### Muzak: Play continuous background music during the game (2)
