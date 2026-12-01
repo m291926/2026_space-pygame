@@ -1,5 +1,5 @@
 class Level():
-    def __init__(self, name, max_enemy_ships, enemy_ship_total, max_meteors, meteor_total, meteor_speed, goal):
+    def __init__(self, name, max_enemy_ships, enemy_ship_total, max_meteors, meteor_total, meteor_speed, powerups, max_powerups, goal):
         #initialize the variables
         self.name = name
         self.max_enemy_ships = max_enemy_ships
@@ -7,6 +7,8 @@ class Level():
         self.max_meteors = max_meteors
         self.meteor_total = meteor_total
         self.meteor_speed = meteor_speed
+        self.powerups = powerups
+        self.max_powerups = max_powerups
         self.goal = goal
     
     def score(self, x, y, font_size=20, color=(255,255,0)):

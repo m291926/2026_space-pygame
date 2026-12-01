@@ -1,7 +1,9 @@
 #import all the files
 import pygame
 import random
+import sys
 from player import Player
+from damage1 import Damagedplayer
 from missile import Missile
 from meteor import Meteor
 from enemy_ship import Enemy
@@ -9,6 +11,7 @@ from enemy_missile import Enemymissile
 from scoreboard import Scoreboard
 from level import Level
 from levels_title import Title
+from powerup import Powerup
 
 #set the game dimensions
 TS = 50
@@ -25,9 +28,9 @@ screen = pygame.display.set_mode(SIZE)
 #make some sounds for when you shoot
 pygame.mixer.init()
 background_music = pygame.mixer.Sound(r"music.wav")
-background_music.set_volume(0.1)
-missile = pygame.mixer.Sound(r"kenney_space-shooter-remastered\Bonus\sfx_laser1.ogg")
-missile.set_volume(0.75)
+background_music.set_volume(0.55)
+missile_sound = pygame.mixer.Sound(r"kenney_space-shooter-remastered\Bonus\sfx_laser1.ogg")
+missile_sound.set_volume(0.65)
 die = pygame.mixer.Sound(r"kenney_space-shooter-remastered\Bonus\sfx_lose.ogg")
 die.set_volume(1.0)
 
@@ -36,16 +39,16 @@ scoreboard = Scoreboard("SCORE: 0", 13*TS, 20)
 
 #create levels with different limits for meteors and enemy ships
 levels = [
-    Level("LEVEL 1", 5, 20, 5, 20, 1, 200),
-    Level("LEVEL 2", 6, 24, 5, 20, 1, 440),
-    Level("LEVEL 3", 7, 28, 5, 20, 2, 720),
-    Level("LEVEL 4", 8, 32, 5, 20, 2, 1040),
-    Level("LEVEL 5", 9, 36, 5, 20, 3, 1400),
-    Level("LEVEL 6", 10, 50, 6, 30, 3, 1900),
-    Level("LEVEL 7", 10, 60, 7, 42, 4, 2500),
-    Level("LEVEL 8", 10, 70, 8, 56, 4, 3200),
-    Level("LEVEL 9", 10, 80, 9, 72, 5, 4000),
-    Level("LEVEL 10", 10, 90, 10, 90, 5, 4900),
+    Level("LEVEL 1", 5, 20, 5, 20, 1, 0, 0, 200),
+    Level("LEVEL 2", 6, 24, 5, 20, 1, 0, 0, 440),
+    Level("LEVEL 3", 7, 28, 5, 20, 2, 0, 0, 720),
+    Level("LEVEL 4", 8, 32, 5, 20, 2, 2, 1, 1040),
+    Level("LEVEL 5", 9, 36, 5, 20, 3, 3, 1, 1400),
+    Level("LEVEL 6", 10, 50, 6, 30, 3, 4, 1, 1900),
+    Level("LEVEL 7", 10, 60, 7, 42, 4, 5, 1, 2500),
+    Level("LEVEL 8", 10, 70, 8, 56, 4, 6, 1, 3200),
+    Level("LEVEL 9", 10, 80, 9, 72, 5, 7, 1, 4000),
+    Level("LEVEL 10", 10, 90, 10, 90, 5, 8, 1, 4900),
     ]
 
 #create the initial level and the way to call it
@@ -55,9 +58,8 @@ new_level = levels[level]
 #make the titles for each screen
 introtitle = Title("Press space to begin", 375, 6*TS, font_size=50)
 title = Title("NEW LEVEL", 375, 6*TS)
-title1 = Title("You won!!", 375,6*TS)
 endtitle = Title("You died. . . \nEnter your name below to save your score:", 375, TS, font_size=25)
-highscoretitle = Title("NEW HIGH SCORE!!! \nEnter your name below to save your score!", 375, TS, font_size=20)
+health_title = Title("Health:", 48,20,font_size=20)
 
 #load the image of the ship
 image = pygame.image.load(r"kenney_space-shooter-remastered\Backgrounds\purple.png")
@@ -74,11 +76,19 @@ missiles = []
 meteors = []
 enemy_ships = []
 enemy_missiles = []
+powerups = []
 
 #initialize the meteors and enemy ships
 meteors_in_round = 0
 enemy_ships_in_round = 0
-            
+powerups_in_round = 0
+         
+#play the background music
+background_music.play(-1)
+
+#create the health bar
+box_width = 150
+
 #make the intro loop
 running = 1
 while running:
@@ -97,16 +107,27 @@ while running:
                 running = 0
         if e.type == pygame.QUIT:
             pygame.quit()
+            sys.exit()
 
 
 #make the main game loop
 running = 1
 while running:
-    background_music.play(-1)
     #create the background
     for x in range(0,15*TS,TS):
         for y in range(0,14*TS,TS):
             screen.blit(bg,(x,y))
+    #draw the health bar
+    health_title.draw(screen)
+    health_bar = pygame.Rect(100,10,box_width,25)
+    if box_width == 0:
+        running = 0
+        die.play()
+    elif box_width < 75:
+        color = (255,0,0)
+    else:
+        color = (0,255,0)
+    pygame.draw.rect(screen, color, health_bar)
     #draw the player
     player.draw(screen)
     #update the player so it can shoot 
@@ -115,10 +136,11 @@ while running:
     events = pygame.event.get()
     #call the operation to move the ship
     player.move_ship()
-    #create the missile and meteor lists
+    #create the missile and meteor lists and delete whatever flies off the screen
     meteors = [m for m in meteors if m.y < 14*TS+50]
     missiles = [m for m in missiles if m.y > -50]
     enemy_missiles = [e for e in enemy_missiles if e.y < 14*TS+50]
+    #call the events
     for e in events:
         if e.type == pygame.QUIT:
             running = 0
@@ -126,18 +148,15 @@ while running:
             #if you press space, the player shoots
             if e.key == pygame.K_SPACE:
                 missiles.append(Missile(*player.get_tip()))
-                missile.play()
+                missile_sound.play()
     #update the missiles and draw them on the screen            
     for m in missiles:
         m.update()
         m.draw(screen)
-    #create a limit on the meteors and enemy ships
-    if random.randint(0,100) == 1 and len(meteors) < new_level.max_meteors and meteors_in_round < new_level.meteor_total:
-        meteors.append(Meteor(random.randint(20,15*TS-43),0))
-        meteors_in_round += 1
-    if random.randint(0,100) == 1 and len(enemy_ships) < new_level.max_enemy_ships and enemy_ships_in_round < new_level.enemy_ship_total:
-        enemy_ships.append(Enemy(random.randint(20,15*TS-84),0))
-        enemy_ships_in_round += 1
+    #do the same for the powerups
+    for p in powerups:
+        p.update(1)
+        p.draw(screen)
     #draw the meteors
     for m in meteors:
         m.update(new_level.meteor_speed)
@@ -146,14 +165,26 @@ while running:
     for e in enemy_ships:
         e.update()
         e.draw(screen)
-    #make the enemy ships shoot randomly
-    for e in enemy_ships:
-        if random.randint(0,60) == 1:
-            enemy_missiles.append(Enemymissile(*e.get_tip()))
     #draw the enemy missiles
     for e in enemy_missiles:
         e.update()
         e.draw(screen)
+    #create a limit on the meteors, enemy ships, and powerups
+    if random.randint(0,100) == 1 and len(meteors) < new_level.max_meteors and meteors_in_round < new_level.meteor_total:
+        meteors.append(Meteor(random.randint(20,15*TS-43),0))
+        meteors_in_round += 1
+    if random.randint(0,100) == 1 and len(enemy_ships) < new_level.max_enemy_ships and enemy_ships_in_round < new_level.enemy_ship_total:
+        enemy_ships.append(Enemy(random.randint(20,15*TS-84),0))
+        enemy_ships_in_round += 1
+    if random.randint(0,100) == 1 and len(powerups) < new_level.max_powerups and powerups_in_round < new_level.powerups:
+        powerups.append(Powerup(random.randint(20,15*TS-43),0))
+        powerups_in_round += 1
+    #make the enemy ships shoot randomly
+    for e in enemy_ships:
+        if random.randint(0,60) == 1:
+            enemy_missiles.append(Enemymissile(*e.get_tip()))
+            break
+    #create a for loop using a copy, not the original, of the missiles dictionary for when the missiles hit enemy ships
     for m in missiles[:]:
         for enemy in enemy_ships[:]:
             #if a missile hits an enemy ship, remove the missile and enemy ship, make each ship worth 20 points
@@ -162,17 +193,33 @@ while running:
                 missiles.remove(m)
                 scoreboard.points(20)
                 break
-    for enemy in enemy_missiles:
-        #if an enemy missile hits the player, end the loop
-        if enemy.rect.colliderect(player):
-            running = 0
-            die.play()
+    #do the same for powerups
+    for p in powerups[:]:
+        for enemy in enemy_ships[:]:
+            if p.rect.colliderect(enemy.rect):
+                powerups.remove(p)
+                enemy_ships.remove(enemy)
+                break
+        if p.rect.colliderect(player):
+            box_width = 150
+            player = Player(player.x, player.y)
+            powerups.remove(p)
+            
+    #do the same for the enemy missiles and meteors
+    for missile in enemy_missiles[:]:
+        #if an enemy missile hits the player, make the health bar diminish
+        if missile.rect.colliderect(player):
+            enemy_missiles.remove(missile)
+            box_width -= 10
+            if box_width < 75:
+                player = Damagedplayer(player.x, player.y)
+
     for m in meteors[:]:
         #if a meteor hits the player, end the loop
         if m.rect.colliderect(player):
             running = 0
             die.play()
-        
+            
     #draw the scoreboard and flip the display
     scoreboard.draw(screen)
     pygame.display.flip()
