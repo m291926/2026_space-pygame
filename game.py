@@ -39,16 +39,16 @@ scoreboard = Scoreboard("SCORE: 0", 13*TS, 20)
 
 #create levels with different limits for meteors and enemy ships
 levels = [
-    Level("LEVEL 1", 5, 20, 5, 20, 1, 10, 1, 200),
+    Level("LEVEL 1", 5, 20, 5, 20, 1, 0, 0, 200),
     Level("LEVEL 2", 6, 24, 5, 20, 1, 0, 0, 440),
     Level("LEVEL 3", 7, 28, 5, 20, 2, 0, 0, 720),
     Level("LEVEL 4", 8, 32, 5, 20, 2, 2, 1, 1040),
-    Level("LEVEL 5", 9, 36, 5, 20, 3, 3, 1, 1400),
-    Level("LEVEL 6", 10, 50, 6, 30, 3, 4, 1, 1900),
-    Level("LEVEL 7", 10, 60, 7, 42, 4, 5, 1, 2500),
-    Level("LEVEL 8", 10, 70, 8, 56, 4, 6, 1, 3200),
-    Level("LEVEL 9", 10, 80, 9, 72, 5, 7, 1, 4000),
-    Level("LEVEL 10", 10, 90, 10, 90, 5, 8, 1, 4900),
+    Level("LEVEL 5", 9, 36, 5, 20, 3, 4, 1, 1400),
+    Level("LEVEL 6", 10, 50, 6, 30, 3, 5, 1, 1900),
+    Level("LEVEL 7", 10, 60, 7, 42, 4, 6, 1, 2500),
+    Level("LEVEL 8", 10, 70, 8, 56, 4, 7, 1, 3200),
+    Level("LEVEL 9", 10, 80, 9, 72, 5, 8, 1, 4000),
+    Level("LEVEL 10", 10, 90, 10, 90, 5, 10, 1, 4900),
     ]
 
 

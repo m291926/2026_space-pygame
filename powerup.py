@@ -18,6 +18,8 @@ class Powerup:
         #make the powerups travel at a constant speed downwards
         self.speed = speed
         self.y += self.speed
+        #update the center
+        self.rect.centery = self.y
         
     def draw(self, screen):
         screen.blit(self.image, self.rect)
