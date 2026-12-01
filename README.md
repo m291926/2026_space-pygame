@@ -35,4 +35,4 @@ Space Shooter pygame for final project first semester
 ##### Muzak: Play continuous background music during the game (2)
 ##### Great Graphics: Change sprite images based on game dynamics (movement, health, etc) (3)
 ---
-Total: 32
+Total: 34
